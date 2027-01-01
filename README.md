@@ -16,7 +16,7 @@ Everything worth changing is in section 1, "TWEAK ME", of `index.html`:
 * `RANKS` and `POUR`: how a drink is judged, from lazy to perfect, and what that pays. Hold an ingredient, let go at the gold line.
 * `TREATS`, `BONDS`, `WEARS`: the treat jar, how friendships, love and kittens work, and what cats can wear.
 * `DAILY` and `STORY`: three small tasks a day, and the notes on the board with their rewards.
-* `MAKER`: notes from the one who made this game. They stay hidden until there is a name.
+* `MAKER`: the note from the one who made this game, on the board and once a day somewhere in the house.
 * `WALLS`, `FLOORS`, `freeRoom`, `freeRooms`: the extra rooms, which are just for decorating.
 
 Cats decide for themselves. Six laps with the same regular, and a cat wants to go home with them. Enough love for the cafe first,
