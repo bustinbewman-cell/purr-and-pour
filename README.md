@@ -24,6 +24,21 @@ and it stays for good. A good friend in the house usually makes it stay, too. `r
 
 The sky follows the real clock and the month. To try other times: `?hour=21&month=7&weather=storm` (`clear`, `snow`, `rain`, `storm`).
 
+## Outside
+
+Section 5b paints everything outside on the graphics chip (WebGL 2), one dot of the landscape for one dot of the house. Phones without it get the
+older painted landscape; `?plain=1` shows that one. To try things: `?aurora=1`, `?fog=1`.
+
+* `DOMES`: six photographed skies (HDRI, Poly Haven, CC0: Qwantani Dusk 2, Kloofendal 48d, Belfast Sunset, Kloppenheim 02, Mud Road, Evening Road 01).
+  `WHEN` says which one belongs to which hour, `light` how their colours reach the snow, the trees, the house and the people.
+* The mountains are a real landscape of ridges, seen once; their light and shadows are worked out again as the sun moves.
+* `windAt` is the wind everywhere, for trees, smoke, scarves, the sign and the lamps. `air.to` sets wind, snow, mist and northern lights by weather.
+* `snowMap` is the deep snow with its tracks, `roof` the load on the roof, `slide` what comes down. Drag on snow to draw, on the roof to brush it, tap
+  the ground three times for a snow cat, tap a big fir to shake it.
+
+Inside, everything is drawn live in order of depth. What shines (fire, bulbs) has a sheet of its own, and whatever stands in front is cut out of it.
+Cats stand on surfaces measured from the pictures of the furniture (`place`), jump with gravity (`jump`, `LEAP`), plan their way up (`wayUp`) and walk round things.
+
 Everything is painted by code: `Sheet` in section 2 is the painter, cats and people are jointed figures (section 3), furniture is in
 section 4, the landscape and the house in section 5. Sounds and music are played live (section 8).
 
