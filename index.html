@@ -101,7 +101,7 @@
 <div id="veil" hidden><div id="card" class="paper" role="dialog"></div></div>
 <script>
 'use strict';
-const VERSION = '0.2';            // change this with every update: phones compare it to know when to refresh
+const VERSION = '0.3';            // change this with every update: phones compare it to know when to refresh
 
 /* =====================================================================
    1. TWEAK ME - prices, pace, recipes, rooms, furniture, people and cats
@@ -262,7 +262,7 @@ class Sheet {
     for (let y = Math.max(0, Math.floor(Math.min(y0, y1) - m)); y <= Math.min(this.h - 1, Math.max(y0, y1) + m); y++) for (let x = Math.max(0, Math.floor(Math.min(x0, x1) - m)); x <= Math.min(this.w - 1, Math.max(x0, x1) + m); x++) {
       const t = clamp(((x - x0) * dx + (y - y0) * dy) / L, 0, 1), r = lerp(r0, r1, t), nx = (x - x0 - dx * t) / r, ny = (y - y0 - dy * t) / r; if (nx * nx + ny * ny > 1) continue;
       let k = col; if (fn) { k = fn(t, nx, ny, x, y); if (!k) continue; }
-      const s = -ny * .78 - nx * .36 + (r < 2 ? .1 : 0); this.dot(x, y, k, s > .72 ? 5 : s > .3 ? 4 : s > -.35 ? 3 : s > -.74 ? 2 : 1);
+      const s = -ny * .78 - nx * .36 + (r < 2 ? .1 : 0); this.dot(x, y, k, Math.max(this.soft || 0, s > .72 ? 5 : s > .3 ? 4 : s > -.35 ? 3 : s > -.74 ? 2 : 1));
     } return this;
   }
   ball(x, y, r, col, sep, fn) { return this.cap(x, y, x, y, r, r, col, sep, fn); }
@@ -357,10 +357,10 @@ function personSheet(L, pose, f, o = {}) {       // pose: stand walk sit climb m
   else if (o.sip) limb(-1, sh, 2, sh + 4, 5.4, sh - 2.6, 1.8, L.coat, skin); else if (sit) limb(-1, sh, -.5, sh + 5, 5, sh + 6, 1.8, L.coat, skin); else { const q = walk ? -sw * 3 : 0; limb(-1, sh, -1.4 + q * .5, sh + 5, -1 + q, sh + 9.5, 1.8, L.coat, skin); }
   if (L.scarf) { S.cap(X(-2.4), Y(sh - 1.6), X(3.4), Y(sh - 1.4), 2 * k, 1.8 * k, L.scarf, 1); S.cap(X(-2.4), Y(sh), X(-3.4), Y(sh + 5), 1.4 * k, 1.5 * k, L.scarf, 1); }
   // head
-  S.cap(X(hx), Y(hy2 - .6), X(hx + .5), Y(hy2 + .8), 6.1 * k, 5.7 * k, skin, 1);
+  S.soft = 3; S.cap(X(hx), Y(hy2 - .6), X(hx + .5), Y(hy2 + .8), 6.1 * k, 5.7 * k, skin, 1); S.soft = 0;       // no shadow on the chin: it looks like a beard
   const back = pose === 'climb';
   if (!back) {
-    S.px(X(hx + .4), Y(hy2 + .6), o.shut ? '#5a3030' : '#2a1820', 1, o.shut ? 1 : 2); S.px(X(hx + 4.2), Y(hy2 + .6), o.shut ? '#5a3030' : '#2a1820', 1, o.shut ? 1 : 2); S.px(X(hx - 2), Y(hy2 + 2.6), '#ec9088', 2, 1); S.px(X(hx + 4.6), Y(hy2 + 3), '#e88a84'); S.px(X(hx + 1.6), Y(hy2 + 4), '#a04a48', 2, 1); S.px(X(hx + 3.6), Y(hy2 + 3), '#a04a48'); S.px(X(hx + .2), Y(hy2 + 3), '#a04a48');
+    S.px(X(hx + .4), Y(hy2 + .6), o.shut ? '#5a3030' : '#2a1820', 1, o.shut ? 1 : 2); S.px(X(hx + 4.2), Y(hy2 + .6), o.shut ? '#5a3030' : '#2a1820', 1, o.shut ? 1 : 2); S.px(X(hx - 2), Y(hy2 + 2.6), '#ec9088', 2, 1); S.px(X(hx + 4.6), Y(hy2 + 3), '#e88a84'); S.px(X(hx + 2), Y(hy2 + 3.6), '#c8605c', 2, 1);
     if (L.beard) S.cap(X(hx - 1.5), Y(hy2 + 5), X(hx + 3.5), Y(hy2 + 5), 2.5 * k, 2.4 * k, hc, 0, (t, nx, ny, x, y) => ny < -.5 ? null : hc);
     if (L.glasses) { S.px(X(hx - .6), Y(hy2 + 2.6), '#c89a4a', 3, 1); S.px(X(hx + 3.4), Y(hy2 + 2.6), '#c89a4a', 3, 1); S.px(X(hx + 2), Y(hy2 + 1.2), '#c89a4a', 2, 1); }
   }
