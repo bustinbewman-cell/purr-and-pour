@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-title" content="Purr &amp; Pour">
-<meta name="theme-color" content="#2a1a2e">
+<meta name="theme-color" content="#9fb4d8">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -20,11 +20,11 @@
     --st:env(safe-area-inset-top,0px); --sb:env(safe-area-inset-bottom,0px); --sl:env(safe-area-inset-left,0px); --sr:env(safe-area-inset-right,0px); color-scheme:light; }
   * { box-sizing:border-box; min-width:0; }
   html, body { position:fixed; inset:0; margin:0; overflow:hidden; overscroll-behavior:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent;
-    background:#8fa3cf; color:var(--ink); font:19px/1.15 "Jersey","Trebuchet MS",sans-serif; -webkit-font-smoothing:none; font-synthesis:none; }
+    background:#9fb4d8; color:var(--ink); font:19px/1.15 "Jersey","Trebuchet MS",sans-serif; -webkit-font-smoothing:none; font-synthesis:none; }
   [hidden] { display:none !important; }
   /* A Home Screen app on an iPhone can be told that the screen is shorter than it is (see fillScreen). iOS paints the rest only if the page itself
      is that tall, so then it is an ordinary tall page and not one pinned to the screen. --gap is the part iOS does not know about */
-  html.tall { position:static; height:var(--tall); overflow:visible; } html.tall body { position:relative; inset:auto; height:var(--tall); overflow:visible; transform:translateZ(0); }
+  html.tall { position:static; height:var(--tall); overflow:visible; touch-action:none; } html.tall body { position:relative; inset:auto; height:var(--tall); overflow:visible; touch-action:none; }
   #stage { position:absolute; inset:0; overflow:hidden; }
   #game { position:absolute; left:0; top:0; display:block; image-rendering:pixelated; touch-action:none; }
   img { image-rendering:pixelated; display:block; flex:none; }
@@ -40,19 +40,19 @@
   button.gold:hover:not(:disabled) { background:#f8cb68; }
   .paper { background:var(--paper); color:var(--ink); box-shadow:0 -3px 0 0 var(--dark), 0 3px 0 0 var(--dark), -3px 0 0 0 var(--dark), 3px 0 0 0 var(--dark), inset 0 3px 0 0 #fffbee, inset 0 -3px 0 0 #d9bf8d; }
 
-  #top { position:fixed; top:calc(11px + var(--st)); left:calc(11px + var(--sl)); right:calc(11px + var(--sr)); display:flex; justify-content:space-between; gap:12px; pointer-events:none; }
+  #top { position:absolute; top:calc(11px + var(--st)); left:calc(11px + var(--sl)); right:calc(11px + var(--sr)); display:flex; justify-content:space-between; gap:12px; pointer-events:none; }
   #top > * { pointer-events:auto; }
   #purse { display:flex; align-items:center; gap:8px; padding:4px 12px 6px 9px; font-size:26px; min-height:46px; }
   #name { padding:4px 14px 5px; text-align:center; line-height:1; font-size:22px; display:flex; flex-direction:column; justify-content:center; white-space:nowrap; }
   #name small { font-size:16px; color:#f1d3a2; margin-top:2px; }
   #mute { padding:4px 9px; }
-  #board { position:fixed; top:calc(70px + var(--st)); right:calc(11px + var(--sr)); padding:5px 7px; } #board b { position:absolute; top:-8px; right:-7px; min-width:22px; height:22px; padding:0 4px; font-size:17px; font-weight:400; line-height:20px; text-align:center; background:#e2483c; color:#fff; text-shadow:none; box-shadow:0 0 0 3px #3a120c; }
+  #board { position:absolute; top:calc(70px + var(--st)); right:calc(11px + var(--sr)); padding:5px 7px; } #board b { position:absolute; top:-8px; right:-7px; min-width:22px; height:22px; padding:0 4px; font-size:17px; font-weight:400; line-height:20px; text-align:center; background:#e2483c; color:#fff; text-shadow:none; box-shadow:0 0 0 3px #3a120c; }
   /* one cat at a time: its name and the treat jar */
   #catbar { padding:8px 10px 10px; } #catbar .hd { display:flex; align-items:center; gap:10px; margin-bottom:8px; } #catbar .hd b { flex:1; font-weight:400; font-size:22px; line-height:1; } #catbar small { display:block; color:#f1d3a2; font-size:16px; margin-top:3px; }
   #treats { display:grid; grid-template-columns:repeat(4,1fr); gap:9px; } #treats button { background:var(--card); color:var(--ink); text-shadow:none; padding:4px 0 6px; display:flex; flex-direction:column; align-items:center; gap:2px; font-size:16px; line-height:1; } #treats button.fav { background:#ffe6a0; } #treats span { display:flex; gap:3px; align-items:center; color:var(--dim); }
   #gauge { position:relative; height:26px; background:#4a2a1c; box-shadow:0 0 0 3px var(--dark); margin:1px 3px 2px; overflow:hidden; } #gauge i { position:absolute; left:0; top:0; bottom:0; width:0; background:#c98a54; box-shadow:inset 0 5px 0 #e2ab74, inset -3px 0 0 #fff3d6; } #gauge u, #gauge s { position:absolute; top:0; bottom:0; } #gauge u { background:rgba(255,226,150,.24); } #gauge s { background:rgba(255,210,80,.75); box-shadow:-3px 0 0 #fff3c0, 3px 0 0 #fff3c0; } #gauge em { position:absolute; inset:0; text-align:center; font-style:normal; font-size:17px; line-height:25px; color:#ffefd0; text-shadow:2px 0 #32180f,-2px 0 #32180f,0 2px #32180f,0 -2px #32180f; pointer-events:none; }
   .making #board, .deco #board, .deco #catbar, .making #catbar { display:none !important; }
-  #low { position:fixed; left:calc(11px + var(--sl)); right:calc(11px + var(--sr)); bottom:max(calc(11px + max(0px, var(--sb) - 12px)), var(--keep, 0px)); max-width:600px; margin:0 auto; display:flex; flex-direction:column; gap:13px; align-items:stretch; pointer-events:none; }
+  #low { position:absolute; left:calc(11px + var(--sl)); right:calc(11px + var(--sr)); bottom:max(calc(11px + max(0px, var(--sb) - 12px)), var(--keep, 0px)); max-width:600px; margin:0 auto; display:flex; flex-direction:column; gap:13px; align-items:stretch; pointer-events:none; }
   #low > * { pointer-events:auto; }
   #say { align-self:center; padding:6px 14px 8px; text-align:center; max-width:100%; }
   #say:empty { display:none; }
@@ -74,7 +74,7 @@
   #shelf button { flex:none; width:82px; padding:5px 2px 6px; background:var(--card); color:var(--ink); text-shadow:none; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:3px; font-size:16px; line-height:1; } #shelf img { max-width:66px; max-height:54px; object-fit:contain; } #shelf span { display:flex; gap:3px; align-items:center; color:var(--dim); }
 
   #panel, #veil { z-index:5; }
-  #panel { position:fixed; top:0; right:0; bottom:0; width:min(470px,100%); background:var(--paper); display:flex; flex-direction:column; box-shadow:-3px 0 0 var(--dark), -6px 0 0 var(--hi), -9px 0 0 var(--dark); }
+  #panel { position:absolute; top:0; right:0; bottom:0; width:min(470px,100%); background:var(--paper); display:flex; flex-direction:column; box-shadow:-3px 0 0 var(--dark), -6px 0 0 var(--hi), -9px 0 0 var(--dark); }
   #head { display:flex; align-items:center; background:var(--wood); color:#ffefd0; padding:calc(10px + var(--st)) calc(12px + var(--sr)) 12px 16px; box-shadow:0 3px 0 var(--dark), inset 0 -3px 0 #56301f; text-shadow:0 2px 0 #3a1c12; z-index:1; } #head h2 { flex:1; margin:0; font-size:30px; font-weight:400; line-height:1; }
   #body { overflow-y:auto; overscroll-behavior:contain; padding:18px calc(16px + var(--sr)) calc(28px + var(--sb) + var(--gap, 0px)) 16px; flex:1; touch-action:pan-y; }
   #body h3 { font-size:25px; font-weight:400; margin:22px 0 9px; line-height:1; } #body h3:first-child { margin-top:0; } #body p { margin:0 0 12px; color:#6b4733; }
@@ -84,9 +84,9 @@
   .meter { height:14px; background:#e3cc9a; box-shadow:0 0 0 2px #8a6240; margin:7px 2px 3px; } .meter i { display:block; height:100%; background:#d9667a; box-shadow:inset 0 3px 0 #f29aa4; }
   input[type=text] { width:100%; min-height:44px; border:0; padding:5px 10px; background:#fffdf4; box-shadow:0 0 0 3px #8a6240; font-size:22px; -webkit-user-select:text; user-select:text; } input:focus { outline:0; box-shadow:0 0 0 3px var(--rose); }
 
-  #veil { position:fixed; inset:0; background:rgba(20,10,28,.5); display:grid; place-items:center; padding:20px; }
+  #veil { position:absolute; inset:0; background:rgba(20,10,28,.5); display:grid; place-items:center; padding:20px; }
   #card { width:min(390px,100%); max-height:calc(100vh - 40px); overflow:auto; padding:18px 20px 20px; text-align:center; } #card img { margin:0 auto 6px; } #card h2 { margin:0 0 8px; font-size:30px; line-height:1; font-weight:400; } #card p { margin:0 0 14px; white-space:pre-line; font-size:20px; line-height:1.22; text-align:left; } #card .row { display:flex; gap:11px; } #card .row button { flex:1; }
-  .fl { position:fixed; transform:translate(-50%,-50%); pointer-events:none; font-size:24px; color:#fff3c6; text-shadow:2px 0 #32180f,-2px 0 #32180f,0 2px #32180f,0 -2px #32180f; display:flex; align-items:center; gap:4px; animation:up 1.5s forwards; white-space:nowrap; }
+  .fl { position:absolute; transform:translate(-50%,-50%); pointer-events:none; font-size:24px; color:#fff3c6; text-shadow:2px 0 #32180f,-2px 0 #32180f,0 2px #32180f,0 -2px #32180f; display:flex; align-items:center; gap:4px; animation:up 1.5s forwards; white-space:nowrap; }
   .fl.big { font-size:32px; animation-duration:2s; }
   @keyframes up { 0% { margin-top:8px; opacity:0; } 15% { opacity:1; } 70% { opacity:1; } 100% { margin-top:-46px; opacity:0; } }
   .deco #menu, .deco #say, .making #menu { display:none; }
@@ -114,7 +114,7 @@
 <div id="veil" hidden><div id="card" class="paper" role="dialog"></div></div>
 <script>
 'use strict';
-const VERSION = '0.7.1';            // change this with every update: phones compare it to know when to refresh
+const VERSION = '0.7.2';            // change this with every update: phones compare it to know when to refresh
 
 /* =====================================================================
    1. TWEAK ME - prices, pace, recipes, rooms, furniture, people and cats
@@ -1125,19 +1125,23 @@ function band() {                 // a slow waltz that never plays the same bar 
    ===================================================================== */
 const screen = $('game'), G = screen.getContext('2d'); let H = canvas(1, 1), L = canvas(1, 1), E = canvas(1, 1), hg, lg, eg; const view = { S:3, d:1, w:300, h:400, x:0, y:0, zoom:0 }; let SMIN = 1, SBASE = 3, SMAX = 9;
 /** An app on the iPhone's Home Screen can be handed a page that is shorter than the glass, and a bar stays empty. The true height is known
-    from the screen itself, so the page is stretched to it, and everything else hangs on the page. (The same cure as in Stillwater.) */
-let pageTall = 0, pageKey = '', pageProbe = null; const pageH = () => pageTall || innerHeight;
+    from the screen itself, so there the page is always made exactly as tall as the glass. It must not depend on what iOS says at the moment:
+    iOS changes its mind as soon as the page is taller, and then the two would chase each other. So a height once found stays. */
+let pageTall = 0; const pageH = () => pageTall || innerHeight, heights = {};
 function fillScreen() {
-  const w = innerWidth, h = innerHeight, S = window.screen, key = [w, h, S.width, S.height].join(); if (key === pageKey) return false; pageKey = key; let tall = h;
-  if (navigator.standalone === true) { if (!pageProbe) { pageProbe = document.createElement('i'); pageProbe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none'; document.documentElement.appendChild(pageProbe); } tall = Math.max(h, pageProbe.offsetHeight); for (const [a, b] of [[S.width, S.height], [S.height, S.width]]) if (Math.abs(a - w) < 3) tall = Math.max(tall, b); }
-  const was = pageTall, root = document.documentElement; pageTall = tall - h > 3 && tall - h < h * .28 ? tall : 0; root.classList.toggle('tall', !!pageTall); root.style.setProperty('--tall', pageTall + 'px'); root.style.setProperty('--gap', (pageTall ? pageTall - h : 0) + 'px'); root.style.setProperty('--keep', (pageTall && w < 560 && h > w ? pageTall - h + 5 : 0) + 'px'); if (pageTall) window.scrollTo(0, 0); return was !== pageTall;
+  if (navigator.standalone !== true) return false; const w = innerWidth, h = innerHeight, S = window.screen, key = [w, S.width, S.height].join(), was = pageTall; let H = heights[key];
+  if (!H) { let t = h; for (const [a, b] of [[S.width, S.height], [S.height, S.width]]) if (Math.abs(a - w) < 3 && b - h < b * .28) t = Math.max(t, b); H = heights[key] = { t, gap:t - h }; } if (h > H.t) H.t = h; if (h >= H.t - 3) H.gap = 0;
+  pageTall = H.t; const root = document.documentElement, set = (k, v) => { if (root.style.getPropertyValue(k) !== v) root.style.setProperty(k, v); }; root.classList.add('tall'); set('--tall', pageTall + 'px'); set('--gap', H.gap + 'px'); set('--keep', (w < 560 && pageTall > w ? H.gap ? H.gap + 5 : 0 : 0) + 'px'); return was !== pageTall;
 }
 addEventListener('scroll', () => { if (pageTall && scrollY) window.scrollTo(0, 0); }); document.addEventListener('touchmove', e => { if (pageTall && e.cancelable && !e.target.closest('#body, #shelf, #card')) e.preventDefault(); }, { passive:false });
 /** what the phone colours by itself (its bars, the strip behind them) gets the colours of the sky and the ground */
-function tint() { let up, down; if (outside.ok) { try { const d = (x, y) => [...G.getImageData(x, y, 1, 1).data].slice(0, 3); up = css(d(view.w >> 1, 2)); down = css(d(6, view.h - 3)); } catch (e) { return; } } else { const g = bgCanvas.getContext('2d'), c = y => css([...g.getImageData(300, clamp(Math.round(y) - WY, 0, WH - 1), 1, 1).data].slice(0, 3)); up = c(view.y - view.h / 2 + 2); down = c(view.y + view.h / 2 - 3); } document.documentElement.style.background = `linear-gradient(${up} 50%, ${down} 50%)`; document.documentElement.style.backgroundColor = down; document.body.style.background = down; document.querySelector('meta[name=theme-color]').content = navigator.standalone === true ? down : up; if (navigator.standalone === true) document.documentElement.style.background = down; }
+const one1 = canvas(1, 1); function tint() {
+  const mean = (y, n) => { const g = one1.getContext('2d', { willReadFrequently:true }); g.clearRect(0, 0, 1, 1); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(screen, 0, y, view.w, n, 0, 0, 1, 1); const p = g.getImageData(0, 0, 1, 1).data; return p[3] < 250 ? null : css([p[0], p[1], p[2]]); };      // nothing painted yet: no colour, and certainly not black
+  let up, down; try { up = mean(0, Math.max(4, Math.round(56 * view.d / view.S))); down = mean(view.h - 6, 5); } catch (e) { return; } if (!up || !down) return; const root = document.documentElement, app = navigator.standalone === true;
+  root.style.background = app ? up : `linear-gradient(${up} 50%, ${down} 50%)`; root.style.backgroundColor = app ? up : down; document.body.style.background = app ? up : down; document.querySelector('meta[name=theme-color]').content = up; }
 function resize() {
   const d = Math.min(window.devicePixelRatio || 1, 4), W = innerWidth; fillScreen(); const Hh = pageH(); view.d = d; SMIN = Math.max(1, Math.ceil(W * d / 744), Math.ceil(Hh * d / 800)); SBASE = Math.max(SMIN, Math.min(Math.floor(W * d / 246), Math.floor(Hh * d / (Hh > 520 ? 320 : 205)))); SMAX = Math.max(SBASE * 3, 4);
-  const S = clamp(SBASE + view.zoom, SMIN, SMAX); view.S = S; view.w = Math.ceil(W * d / S); view.h = Math.ceil(Hh * d / S); for (const c of [screen, H, L, E]) { c.width = view.w; c.height = view.h; } screen.style.width = view.w * S / d + 'px'; screen.style.height = view.h * S / d + 'px'; G.imageSmoothingEnabled = false; hg = H.getContext('2d'); lg = L.getContext('2d'); eg = E.getContext('2d'); hold();
+  const S = clamp(SBASE + view.zoom, SMIN, SMAX); view.S = S; view.w = Math.ceil(W * d / S); view.h = Math.ceil(Hh * d / S); for (const c of [screen, H, L, E]) { if (c.width !== view.w || c.height !== view.h) { c.width = view.w; c.height = view.h; } } screen.style.width = view.w * S / d + 'px'; screen.style.height = view.h * S / d + 'px'; G.imageSmoothingEnabled = false; hg = H.getContext('2d'); lg = L.getContext('2d'); eg = E.getContext('2d'); hold();
 }
 const home0 = () => { const a = topOf() - 84, b = has('bakery') ? 90 : 14, k = view.d / view.S, room = view.h - 190 * k; view.x = -7; view.y = Math.round(pageH() < 520 ? -view.h * .06 : b - a > room * .8 && b - a < room * 1.05 ? (a + b) / 2 + 22 * k : -view.h * .15); hold(); };
 const hold = () => { view.x = clamp(view.x, WX + view.w / 2, WX + WW - view.w / 2); view.y = clamp(view.y, WY + view.h / 2, WY + WH - view.h / 2); };
@@ -1351,7 +1355,7 @@ function zoom(n, px, py) { const [x, y] = toWorld(px, py), was = view.S; view.zo
 let wheel = 0; screen.addEventListener('wheel', e => { e.preventDefault(); wheel += e.deltaY; if (Math.abs(wheel) > 60) { zoom(wheel < 0 ? 1 : -1, e.clientX, e.clientY); wheel = 0; } }, { passive:false });
 addEventListener('keydown', e => { if (e.target.tagName === 'INPUT' || e.repeat) return; if (e.key === 'Escape') { if (!$('veil').hidden) return; if (!$('panel').hidden) $('panel').hidden = true; else if (ui.deco) ui.decorate(false); else ui.leave(); } const n = +e.key; if (n >= 1 && n <= 6 && game.cur) { const b = $('tiles').children[n - 1]; ui.press(b.dataset.f, b); } if (e.key === 'n' && $('veil').hidden) ui.open('board'); if (e.key === 'o' && $('veil').hidden && $('panel').hidden && !ui.deco) flip(); });
 addEventListener('keyup', e => { if (+e.key) ui.release(); });
-const again = () => { const y = view.y / view.h; pageKey = ''; resize(); view.y = y * view.h; hold(); tint(); }; addEventListener('resize', again); addEventListener('orientationchange', () => { again(); setTimeout(again, 600); }); addEventListener('pageshow', () => setTimeout(again, 300));      // iOS reports the new size late
+const again = () => { const y = view.y / view.h; fillScreen(); if (again.was === [innerWidth, pageH(), window.devicePixelRatio].join()) return; resize(); again.was = [innerWidth, pageH(), window.devicePixelRatio].join(); view.y = y * view.h; hold(); frame(0, performance.now() / 1000); }; again.was = [innerWidth, pageH(), window.devicePixelRatio].join(); addEventListener('resize', again); addEventListener('orientationchange', () => { again(); setTimeout(again, 600); }); addEventListener('pageshow', () => setTimeout(again, 300));      // iOS reports the new size late
 
 /* Home Screen apps hold on to old copies: look for a newer version when the game is opened again */
 async function update() { if (!/github\.io$/.test(location.hostname)) return; try { const p = await fetch(location.pathname, { cache:'reload' }), m = p.ok && /const VERSION = '([\w.]+)'/.exec(await p.text()); if (m && m[1] !== VERSION && sessionStorage.getItem('purr-tried') !== m[1]) { sessionStorage.setItem('purr-tried', m[1]); keep(); location.reload(); } } catch (e) { /* offline: play the copy we have */ } }
