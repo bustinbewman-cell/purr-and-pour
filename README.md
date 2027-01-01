@@ -33,8 +33,15 @@ older painted landscape; `?plain=1` shows that one. To try things: `?aurora=1`, 
   `WHEN` says which one belongs to which hour, `light` how their colours reach the snow, the trees, the house and the people.
 * The mountains are a real landscape of ridges, seen once; their light and shadows are worked out again as the sun moves.
 * `windAt` is the wind everywhere, for trees, smoke, scarves, the sign and the lamps. `air.to` sets wind, snow, mist and northern lights by weather.
-* `snowMap` is the deep snow with its tracks, `roof` the load on the roof, `slide` what comes down. Drag on snow to draw, on the roof to brush it, tap
+* `snowMap` is the deep snow with its tracks, `snowRoof` the load on the roofs and what slides down. Drag on snow to draw, on the roof to brush it, tap
   the ground three times for a snow cat, tap a big fir to shake it.
+
+The cabin from outside is a real model (`MODEL`, `paint`): logs, boards, shingles, field stones, porch, firewood, garland. The chip looks at it once after
+building or when the season changes, a few rows per picture, and then sun, moon, lantern and northern lights fall on it live (`pLit`). Its wood, log ends,
+stones, boards, attic window and chimney are Stillwater's formulas, and so are the snow on the roofs with its slabs (`snowRoof`, `pRoof`), the drifts on
+the ground, the fence and the flakes (`pFall`). `bankAt` is the line where the snow leans against the house: ground and house share it, so they meet.
+
+`fillScreen` keeps the page as tall as the glass in an app on the iPhone's Home Screen. A height once found stays, whatever iOS reports later.
 
 Inside, everything is drawn live in order of depth. What shines (fire, bulbs) has a sheet of its own, and whatever stands in front is cut out of it.
 Cats stand on surfaces measured from the pictures of the furniture (`place`), jump with gravity (`jump`, `LEAP`), plan their way up (`wayUp`) and walk round things.
