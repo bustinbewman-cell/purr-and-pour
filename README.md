@@ -10,6 +10,7 @@ Everything worth changing is in section 1, "TWEAK ME", of `index.html`:
 * `CONFIG`: pace, tips, how fast cats and people bond, when strays come.
 * `RECIPES`, `ROOMS`, `THINGS` (furniture), `START` and `GIFTS` (what stands where at the beginning).
 * `GUESTS`: the regulars, how they look, and what they say on each visit. `LETTERS`: Mom's letters.
+* `BUILDS`, `BUILD_OF`: how big and how round cats are, and who is what.
 * `COATS`, `STRAYS`, `SHELTER`, `JOBS`: the cats.
 
 * `RANKS` and `POUR`: how a drink is judged, from lazy to perfect, and what that pays. Hold an ingredient, let go at the gold line.
