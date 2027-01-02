@@ -54,4 +54,7 @@ Cats stand on surfaces measured from the pictures of the furniture (`place`), ju
 Everything is painted by code: `Sheet` in section 2 is the painter, cats and people are jointed figures (section 3), furniture is in
 section 4, the landscape and the house in section 5. Sounds and music are played live (section 8).
 
+When a mood changes the season, `seasonTurns` lets the snow come or thaw over `seasonChange` seconds, as in Stillwater: the roofs let go first, then the ground
+clears in patches. Lumps heap up where they land and slump where the heap gets too steep.
+
 Raise `VERSION` with every update, so that installed copies refresh themselves. Lettering: Jersey 10, see `FONT-LICENSE.txt`.
