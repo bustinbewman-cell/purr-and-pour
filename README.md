@@ -19,6 +19,11 @@ Everything worth changing is in section 1, "TWEAK ME", of `index.html`:
 * `MAKER`: the note from the one who made this game, on the board and once a day somewhere in the house.
 * `WALLS`, `FLOORS`, `freeRoom`, `freeRooms`: the extra rooms, which are just for decorating.
 
+* `TABLES`: where every ingredient stands, for ever. `amount` gives each ingredient its own gold line, the same in every drink.
+* `COLOURS`, `MAIN`: the colours for furniture, and which colours of a piece change. `DINING`: the floors below the cafe. `crowd`: how many more guests they bring.
+* `SCENES`, `SCENE_MIX`: the moods (season, hour, weather, and what is in the air).
+* `PACE`: how fast cats carry cups when their job is waiter.
+
 Cats decide for themselves. Six laps with the same regular, and a cat wants to go home with them. Enough love for the cafe first,
 and it stays for good. A good friend in the house usually makes it stay, too. `rel` and `grow` keep track of who likes whom.
 
