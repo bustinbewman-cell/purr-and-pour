@@ -22,12 +22,22 @@ Everything worth changing is in section 1, "TWEAK ME", of `index.html`:
 * `TABLES`: where every ingredient stands, for ever. `amount` gives each ingredient its own gold line, the same in every drink.
 * `COLOURS`, `MAIN`: the colours for furniture, and which colours of a piece change. `DINING`: the floors below the cafe. `crowd`: how many more guests they bring.
 * `SCENES`, `SCENE_MIX`: the moods (season, hour, weather, and what is in the air).
+* `SUSHI`, `FISH`, `UPGRADES`, `SUSHI_START`, `SUSHI_DINING`: the sushi place: dishes, market prices, tools, what stands in it, and its floors. `PLACES.sushi.price` is what it costs.
 * `PACE`: how fast cats carry cups when their job is waiter.
 
 Cats decide for themselves. Six laps with the same regular, and a cat wants to go home with them. Enough love for the cafe first,
 and it stays for good. A good friend in the house usually makes it stay, too. `rel` and `grow` keep track of who likes whom.
 
 The sky follows the real clock and the month. To try other times: `?hour=21&month=7&weather=storm` (`clear`, `snow`, `rain`, `storm`).
+
+## Two places
+
+The old sauna up the path becomes a sushi place. Each place has its own house (`save.houses`); coins, cats, friends and recipes are shared, and the place you
+are not in waits (`stash`, `travel`). `craft` is rolling and cutting with a finger.
+
+**Crates from Stillwater.** In Stillwater's basket somebody can pack fish and a note. That becomes a code (`CRATE`: version, number, up to eight fish with their
+size, sender, note, checksum, in base 32), and the sushi place unpacks it. No server and no account. `CRATE_FISH` lists the fish of Stillwater in the order of its
+`SPECIES`: new fish only ever go at the end, in both games. `FISH_ART` are their pictures, painted by Stillwater and made small.
 
 ## Outside
 
