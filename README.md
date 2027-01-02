@@ -28,7 +28,15 @@ Everything worth changing is in section 1, "TWEAK ME", of `index.html`:
 Cats decide for themselves. Six laps with the same regular, and a cat wants to go home with them. Enough love for the cafe first,
 and it stays for good. A good friend in the house usually makes it stay, too. `rel` and `grow` keep track of who likes whom.
 
-The sky follows the real clock and the month. To try other times: `?hour=21&month=7&weather=storm` (`clear`, `snow`, `rain`, `storm`).
+The sky follows the real clock and the season of the week. To try other times: `?hour=21&weather=storm` (`clear`, `snow`, `rain`, `storm`), or a whole date with
+`?date=2027-01-15T18:00`.
+
+## Seasons
+
+Every week is a season, from Saturday to Friday (`SEASON_START`, `SEASON_ORDER`, `week`), and it turns at five in the morning. `SEASONS` says what each one brings:
+recipes that are learned while serving (`SEASON_CUPS`) and stay, decorations that are in the shop only that week, a card, and a festival on Friday evening from
+`FEST_FROM` on. In front of the cafe lies a garden for the cats (`garden`) next to a cherry tree with four coats. `dress` puts the guests into straw hats or scarves.
+The festivals: `gameNight` (winter), a picnic, lantern night (`wishes`) and the harvest table (`FEST_THINGS`, `festSeats`). To see one: `?fest=summer&date=2027-01-22T21:00`.
 
 ## Two places
 
