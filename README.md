@@ -41,7 +41,13 @@ The festivals: `gameNight` (winter), a picnic, lantern night (`wishes`) and the 
 ## Two places
 
 The old sauna up the path becomes a sushi place. Each place has its own house (`save.houses`); coins, cats, friends and recipes are shared, and the place you
-are not in waits (`stash`, `travel`). `craft` is rolling and cutting with a finger.
+are not in waits (`stash`, `travel`). Cats of the
+cafe come by on their own when it smells of fish (`roam`), and some strays only ever come there (`place:'sushi'` in `STRAYS`).
+
+**Making sushi** (`craft`): things are laid on by hand (`lay`, `guide`), rice is a little heap that is rubbed flat (`rub`, a field of `GW` by `GH` cells), then comes the
+roll, the cut with its combo, and the look inside. `PICTURE` says which fillings draw which picture, `TASTE` what goes well together, for guests who say "surprise me".
+Rolls that somebody loved go on the menu under her own name (`save.rolls`). `sushiGL` paints the board: a small ray marcher with real materials (rice grains, nori,
+fish, bamboo, steel) in pixels. Without WebGL 2, `flat` draws the same scene simply. To try the board at another grain: `?sushipx=3`.
 
 **Crates from Stillwater.** In Stillwater's basket somebody can pack fish and a note. That becomes a code (`CRATE`: version, number, up to eight fish with their
 size, sender, note, checksum, in base 32), and the sushi place unpacks it. No server and no account. `CRATE_FISH` lists the fish of Stillwater in the order of its
