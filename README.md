@@ -28,8 +28,18 @@ Everything worth changing is in section 1, "TWEAK ME", of `index.html`:
 Cats decide for themselves. Six laps with the same regular, and a cat wants to go home with them. Enough love for the cafe first,
 and it stays for good. A good friend in the house usually makes it stay, too. `rel` and `grow` keep track of who likes whom.
 
-The sky follows the real clock and the season of the week. To try other times: `?hour=21&weather=storm` (`clear`, `snow`, `rain`, `storm`), or a whole date with
+The sky follows the clock of the village (`save.clock`) and the season of the week. To try other times: `?hour=21&weather=storm` (`clear`, `snow`, `rain`, `storm`), or a whole date with
 `?date=2027-01-15T18:00`.
+
+## A day, and the fish
+
+A day in the village takes about a quarter of an hour (`DAY`, `tickDay`); the cafe is open from 7 to 6, the sushi place always. `evening`, `sleep` and `wakeUp` lead to
+the next morning; after a longer while away it is simply morning again. `?hour=` holds the time still. On a festival evening time passes three times as slowly.
+
+Only fish on ice can be cooked (`stock`, `spare`, `useFish`). `newMarket` makes the list of the morning: what there is, how much and for how much, one thing at half the
+price. `save.ice` is fish from the market, `save.lots` fish from a crate with its species, size and who caught it; that one has a label on the board, tips better, and has
+a dish of its own (`FISH_DISHES`, `spDish`, the fish book in `save.book`). `wishCode` turns her wish list into a code for Stillwater, which reads it in `crate.readWish`.
+`WISH_KINDS` there and here have to stay in the same order.
 
 ## Seasons
 
